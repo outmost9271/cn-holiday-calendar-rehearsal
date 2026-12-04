@@ -11,6 +11,16 @@
         "2020.days.json": "705987f22e09e5343d751d3ce7e324e9f4ab9fe7f25bb2cab3ab4482b459dee1",
         "2020.sources.json": "00311cce709a2c2ecf0c4f515d7e433b30feb75babf6f38ac8ab3814580cf634"
       }
+    },
+    {
+      "year": 2021,
+      "revision": 1,
+      "updated_at": "2020-11-25T00:00:00+08:00",
+      "files": {
+        "2021.json": "42771beb6a8fc0ca51c18f05d203eb96db76a97959313e2a30afc5bc26ce0617",
+        "2021.days.json": "65d83428e99ea551d16c4b0963b466c5311c8cf4471102642f5dc38230e2dbec",
+        "2021.sources.json": "66bc5d1a979f858460964a5751360583f71dc4f8d15a4a29b960071518dd81b5"
+      }
     }
   ]
 }

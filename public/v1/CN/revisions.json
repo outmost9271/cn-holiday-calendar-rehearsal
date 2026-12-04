@@ -23,5 +23,15 @@
       "2a52903b002b69e5ec34124b09e95a568c134a4808fc192ca47d9420515578e5",
       "5f19d56d09f4f1fd4722d4efc651df10097164a9b2740a19ca856948272d386e"
     ]
+  },
+  {
+    "year": 2021,
+    "revision": 1,
+    "effective_observation_date": "2020-11-25",
+    "changed_dates": [],
+    "source_ids": [
+      "59ac261333c0e38c988db05466124b61116251207ae8c9c4ad68313f86d7f51f",
+      "00fa321f08d67bf5f3677b73a58855f06556b0457dacf26f8bb8964abde2f759"
+    ]
   }
 ]

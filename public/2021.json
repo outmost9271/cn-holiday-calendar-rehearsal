@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "year": 2021,
+  "region": "CN",
+  "scope": "all_citizens",
+  "timezone": "Asia/Shanghai",
+  "default_rest_weekdays": [
+    6,
+    7
+  ],
+  "holidays": [
+    {
+      "id": "dragon_boat_festival",
+      "name": "Dragon Boat Festival",
+      "statutory_dates": [
+        "2021-06-14"
+      ],
+      "rest_ranges": [
+        [
+          "2021-06-12",
+          "2021-06-14"
+        ]
+      ],
+      "work_dates": []
+    },
+    {
+      "id": "labour_day",
+      "name": "Labour Day",
+      "statutory_dates": [
+        "2021-05-01"
+      ],
+      "rest_ranges": [
+        [
+          "2021-05-01",
+          "2021-05-05"
+        ]
+      ],
+      "work_dates": [
+        "2021-04-25",
+        "2021-05-08"
+      ]
+    },
+    {
+      "id": "mid_autumn_festival",
+      "name": "Mid-Autumn Festival",
+      "statutory_dates": [
+        "2021-09-21"
+      ],
+      "rest_ranges": [
+        [
+          "2021-09-19",
+          "2021-09-21"
+        ]
+      ],
+      "work_dates": [
+        "2021-09-18"
+      ]
+    },
+    {
+      "id": "national_day",
+      "name": "National Day",
+      "statutory_dates": [
+        "2021-10-01",
+        "2021-10-02",
+        "2021-10-03"
+      ],
+      "rest_ranges": [
+        [
+          "2021-10-01",
+          "2021-10-07"
+        ]
+      ],
+      "work_dates": [
+        "2021-09-26",
+        "2021-10-09"
+      ]
+    },
+    {
+      "id": "new_year",
+      "name": "New Year's Day",
+      "statutory_dates": [
+        "2021-01-01"
+      ],
+      "rest_ranges": [
+        [
+          "2021-01-01",
+          "2021-01-03"
+        ]
+      ],
+      "work_dates": []
+    },
+    {
+      "id": "qingming",
+      "name": "Qingming Festival",
+      "statutory_dates": [
+        "2021-04-04"
+      ],
+      "rest_ranges": [
+        [
+          "2021-04-03",
+          "2021-04-05"
+        ]
+      ],
+      "work_dates": []
+    },
+    {
+      "id": "spring_festival",
+      "name": "Spring Festival",
+      "statutory_dates": [
+        "2021-02-12",
+        "2021-02-13",
+        "2021-02-14"
+      ],
+      "rest_ranges": [
+        [
+          "2021-02-11",
+          "2021-02-17"
+        ]
+      ],
+      "work_dates": [
+        "2021-02-07",
+        "2021-02-20"
+      ]
+    }
+  ],
+  "revision": 1,
+  "updated_at": "2020-11-25T00:00:00+08:00"
+}

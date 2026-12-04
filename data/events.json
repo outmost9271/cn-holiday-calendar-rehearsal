@@ -156,5 +156,115 @@
       "id": "spring_festival",
       "end": "2020-02-02"
     }
+  },
+  {
+    "id": "00fa321f08d67bf5f3677b73a58855f06556b0457dacf26f8bb8964abde2f759",
+    "kind": "annual",
+    "year": 2021,
+    "published_at": "2020-11-25",
+    "sources": [
+      {
+        "role": "primary",
+        "url": "https://www.gov.cn/zhengce/content/2020-11/25/content_5564127.htm",
+        "evidence_sha256": "29ffdafaa0291b4dfff8e1379c33fc3f0555cdcc597dd8a2dab31774177a704f",
+        "response_sha256": "469714156f2e93d0166129f7b1e32edbc0a579ec2cc4cc70f67375fb5ccb6a1e"
+      },
+      {
+        "role": "corroboration",
+        "url": "https://www.gov.cn/gongbao/content/2020/content_5567750.htm",
+        "evidence_sha256": "e59300005a8826279e716e52cdc781d40b6934641c32976343c0582d0f7db3af",
+        "response_sha256": "28bd2d36f94a8bc909bf424accf78fb4596d3b6c7f52ddcccae609a28e8807e7"
+      }
+    ],
+    "data": [
+      {
+        "id": "dragon_boat_festival",
+        "name": "Dragon Boat Festival",
+        "rest_ranges": [
+          [
+            "2021-06-12",
+            "2021-06-14"
+          ]
+        ],
+        "work_dates": []
+      },
+      {
+        "id": "labour_day",
+        "name": "Labour Day",
+        "rest_ranges": [
+          [
+            "2021-05-01",
+            "2021-05-05"
+          ]
+        ],
+        "work_dates": [
+          "2021-04-25",
+          "2021-05-08"
+        ]
+      },
+      {
+        "id": "mid_autumn_festival",
+        "name": "Mid-Autumn Festival",
+        "rest_ranges": [
+          [
+            "2021-09-19",
+            "2021-09-21"
+          ]
+        ],
+        "work_dates": [
+          "2021-09-18"
+        ]
+      },
+      {
+        "id": "national_day",
+        "name": "National Day",
+        "rest_ranges": [
+          [
+            "2021-10-01",
+            "2021-10-07"
+          ]
+        ],
+        "work_dates": [
+          "2021-09-26",
+          "2021-10-09"
+        ]
+      },
+      {
+        "id": "new_year",
+        "name": "New Year's Day",
+        "rest_ranges": [
+          [
+            "2021-01-01",
+            "2021-01-03"
+          ]
+        ],
+        "work_dates": []
+      },
+      {
+        "id": "qingming",
+        "name": "Qingming Festival",
+        "rest_ranges": [
+          [
+            "2021-04-03",
+            "2021-04-05"
+          ]
+        ],
+        "work_dates": []
+      },
+      {
+        "id": "spring_festival",
+        "name": "Spring Festival",
+        "rest_ranges": [
+          [
+            "2021-02-11",
+            "2021-02-17"
+          ]
+        ],
+        "work_dates": [
+          "2021-02-07",
+          "2021-02-20"
+        ]
+      }
+    ]
   }
 ]

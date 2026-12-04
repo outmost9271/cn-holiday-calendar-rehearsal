@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "year": 2026,
+  "revision": 1,
+  "sources": [
+    {
+      "id": "678e726d17b74892d07a779080f756ad8442109c0b7fab88a049cd903816b59c",
+      "kind": "law",
+      "target_year": 2025,
+      "published_at": "2024-11-12",
+      "sources": [
+        {
+          "role": "primary",
+          "url": "https://www.gov.cn/zhengce/content/202411/content_6986380.htm",
+          "evidence_sha256": "4a165127eae7b2d6bbc498338c9b2a66370a10ad675f149b6ebc75bf16c8b772",
+          "response_sha256": "9a8fd1bb796d060bdd4659e110631b30a32bd45e2082321b968e5fc4439dfcb6"
+        },
+        {
+          "role": "corroboration",
+          "url": "https://www.gov.cn/gongbao/2024/issue_11726/202411/content_6989774.html",
+          "evidence_sha256": "8ef30cb2b5dc4bd2e2c20f9ebcdbb9d95806cace1a8959ca69de73b74bfb238f",
+          "response_sha256": "23a7901708da0af4f0f56cf877d510af0a4189e4d296e2e3a5607368100e1a7e"
+        }
+      ]
+    },
+    {
+      "id": "7ab2dd0a6c6b88fcff15559a09ae919ffdfa80d6affb3df53fec22c30d80709e",
+      "kind": "annual",
+      "target_year": 2026,
+      "published_at": "2025-11-04",
+      "sources": [
+        {
+          "role": "primary",
+          "url": "https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm",
+          "evidence_sha256": "c9616115fa5da5e2e6697fbb2c1cbcaee2af388f20dd2797e11fa4f3eadc02ca",
+          "response_sha256": "0b9d4b2b07360bc0915ff929709a738f1297abf3d11d3a606861faee7e9be535"
+        },
+        {
+          "role": "corroboration",
+          "url": "https://www.gov.cn/gongbao/2025/issue_12406/202511/content_7048922.html",
+          "evidence_sha256": "b3254e63095ff55e92cc9ab82da057c01cb7fcb432924bec19add0b3b436605b",
+          "response_sha256": "f48897fe8de94b809179dd1a7ff80e1428d4947f893ec4d1ba5c2a7e33d1bce4"
+        }
+      ]
+    }
+  ],
+  "evidence_by_holiday": {
+    "dragon_boat_festival": {
+      "statutory_dates": [
+        "678e726d17b74892d07a779080f756ad8442109c0b7fab88a049cd903816b59c"
+      ],
+      "schedule": [
+        "7ab2dd0a6c6b88fcff15559a09ae919ffdfa80d6affb3df53fec22c30d80709e"
+      ]
+    },
+    "labour_day": {
+      "statutory_dates": [
+        "678e726d17b74892d07a779080f756ad8442109c0b7fab88a049cd903816b59c"
+      ],
+      "schedule": [
+        "7ab2dd0a6c6b88fcff15559a09ae919ffdfa80d6affb3df53fec22c30d80709e"
+      ]
+    },
+    "mid_autumn_festival": {
+      "statutory_dates": [
+        "678e726d17b74892d07a779080f756ad8442109c0b7fab88a049cd903816b59c"
+      ],
+      "schedule": [
+        "7ab2dd0a6c6b88fcff15559a09ae919ffdfa80d6affb3df53fec22c30d80709e"
+      ]
+    },
+    "national_day": {
+      "statutory_dates": [
+        "678e726d17b74892d07a779080f756ad8442109c0b7fab88a049cd903816b59c"
+      ],
+      "schedule": [
+        "7ab2dd0a6c6b88fcff15559a09ae919ffdfa80d6affb3df53fec22c30d80709e"
+      ]
+    },
+    "new_year": {
+      "statutory_dates": [
+        "678e726d17b74892d07a779080f756ad8442109c0b7fab88a049cd903816b59c"
+      ],
+      "schedule": [
+        "7ab2dd0a6c6b88fcff15559a09ae919ffdfa80d6affb3df53fec22c30d80709e"
+      ]
+    },
+    "qingming": {
+      "statutory_dates": [
+        "678e726d17b74892d07a779080f756ad8442109c0b7fab88a049cd903816b59c"
+      ],
+      "schedule": [
+        "7ab2dd0a6c6b88fcff15559a09ae919ffdfa80d6affb3df53fec22c30d80709e"
+      ]
+    },
+    "spring_festival": {
+      "statutory_dates": [
+        "678e726d17b74892d07a779080f756ad8442109c0b7fab88a049cd903816b59c"
+      ],
+      "schedule": [
+        "7ab2dd0a6c6b88fcff15559a09ae919ffdfa80d6affb3df53fec22c30d80709e"
+      ]
+    }
+  }
+}

@@ -732,5 +732,114 @@
         ]
       }
     ]
+  },
+  {
+    "id": "7ab2dd0a6c6b88fcff15559a09ae919ffdfa80d6affb3df53fec22c30d80709e",
+    "kind": "annual",
+    "year": 2026,
+    "published_at": "2025-11-04",
+    "sources": [
+      {
+        "role": "primary",
+        "url": "https://www.gov.cn/zhengce/zhengceku/202511/content_7047091.htm",
+        "evidence_sha256": "c9616115fa5da5e2e6697fbb2c1cbcaee2af388f20dd2797e11fa4f3eadc02ca",
+        "response_sha256": "0b9d4b2b07360bc0915ff929709a738f1297abf3d11d3a606861faee7e9be535"
+      },
+      {
+        "role": "corroboration",
+        "url": "https://www.gov.cn/gongbao/2025/issue_12406/202511/content_7048922.html",
+        "evidence_sha256": "b3254e63095ff55e92cc9ab82da057c01cb7fcb432924bec19add0b3b436605b",
+        "response_sha256": "f48897fe8de94b809179dd1a7ff80e1428d4947f893ec4d1ba5c2a7e33d1bce4"
+      }
+    ],
+    "data": [
+      {
+        "id": "dragon_boat_festival",
+        "name": "Dragon Boat Festival",
+        "rest_ranges": [
+          [
+            "2026-06-19",
+            "2026-06-21"
+          ]
+        ],
+        "work_dates": []
+      },
+      {
+        "id": "labour_day",
+        "name": "Labour Day",
+        "rest_ranges": [
+          [
+            "2026-05-01",
+            "2026-05-05"
+          ]
+        ],
+        "work_dates": [
+          "2026-05-09"
+        ]
+      },
+      {
+        "id": "mid_autumn_festival",
+        "name": "Mid-Autumn Festival",
+        "rest_ranges": [
+          [
+            "2026-09-25",
+            "2026-09-27"
+          ]
+        ],
+        "work_dates": []
+      },
+      {
+        "id": "national_day",
+        "name": "National Day",
+        "rest_ranges": [
+          [
+            "2026-10-01",
+            "2026-10-07"
+          ]
+        ],
+        "work_dates": [
+          "2026-09-20",
+          "2026-10-10"
+        ]
+      },
+      {
+        "id": "new_year",
+        "name": "New Year's Day",
+        "rest_ranges": [
+          [
+            "2026-01-01",
+            "2026-01-03"
+          ]
+        ],
+        "work_dates": [
+          "2026-01-04"
+        ]
+      },
+      {
+        "id": "qingming",
+        "name": "Qingming Festival",
+        "rest_ranges": [
+          [
+            "2026-04-04",
+            "2026-04-06"
+          ]
+        ],
+        "work_dates": []
+      },
+      {
+        "id": "spring_festival",
+        "name": "Spring Festival",
+        "rest_ranges": [
+          [
+            "2026-02-15",
+            "2026-02-23"
+          ]
+        ],
+        "work_dates": [
+          "2026-02-14",
+          "2026-02-28"
+        ]
+      }
+    ]
   }
 ]

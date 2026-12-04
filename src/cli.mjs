@@ -3,7 +3,7 @@ import { inspect } from 'node:util';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { download, evidenceText, sha } from './sources.mjs';
-import { expand, iso, json, parseAnnual, parseExtension, state, validDate, verifyLaw } from './calendar.mjs';
+import { expand, iso, json, parseAnnual, parseExtension, ruleFor, state, validDate, verifyLaw } from './calendar.mjs';
 import { investigate } from './deepseek.mjs';
 
 const reportPath = 'stage-report.json';
@@ -31,7 +31,7 @@ async function collect(row) {
   const published_at = main.published;
   if (!published_at || !validDate(published_at)) throw Error(`Missing verifiable primary publication date: ${main.url}`);
   if (published_at > cutoff) throw Error(`Official publication ${published_at} is after cutoff ${cutoff}: ${main.url}`);
-  if (proposedDate !== published_at) console.log(`Official publication metadata corrected the proposed date: ${proposedDate} -> ${published_at}`);
+  if (proposedDate && proposedDate !== published_at) console.log(`Official publication metadata corrected the proposed date: ${proposedDate} -> ${published_at}`);
   if (main.url === other.url || main.title === '' || other.title === '') throw Error('Invalid source pairing');
   const mainText = evidenceText(main);
   const otherText = evidenceText(other);
@@ -119,17 +119,22 @@ if (mode === 'build') {
   const report = {year, cutoff, traces: [], rejected: [], starting_events: previousEvents.length};
   const discovered = new Map(previousEvents.map(e => [`${e.kind}/${e.year}`, e]));
   const previous = state(previousEvents).get(year)?.fingerprint ?? null;
-  const ready = () => {
+  const effectiveYear = +ruleFor(year).effective.slice(0,4);
+  const lawKey = `law/${effectiveYear}`;
+  const scheduleReady = () => {
     if (opt.expectation === 'absent') return !discovered.has(`annual/${year}`);
-    if (!discovered.has(`annual/${year}`) || !discovered.has(`law/${year >= 2025 ? 2025 : 2014}`)) return false;
-    return opt.expectation !== 'revision' || state(sortEvents([...discovered.values()])).get(year)?.fingerprint !== previous;
+    if (!discovered.has(`annual/${year}`)) return false;
+    return opt.expectation !== 'revision' || discovered.has(`extension/${year}`) && !previousEvents.some(e => e.kind === 'extension' && e.year === year);
   };
+  const ready = () => scheduleReady() && (opt.expectation === 'absent' || discovered.has(lawKey));
   try {
-    for (const focus of ['', '请先用精确中文公文标题搜索，全文副本优先找国务院公报；如首轮未找到，请换关键词核对正式发布网页与生效日期。']) {
-      const {documents, trace} = await investigate(year, cutoff, {focus});
+    async function search(scope, retry) {
+      const {documents, trace} = await investigate(year, cutoff, {scope, retry, effectiveYear});
       report.traces.push(trace);
+      const verified = new Set();
       for (const row of documents) {
         const key = row.slice(0,2).join('/');
+        if (verified.has(key)) continue;
         let event;
         try { event = await collect(row); }
         catch (error) {
@@ -140,8 +145,14 @@ if (mode === 'build') {
         const saved = discovered.get(key);
         if (saved && (json(saved.data) !== json(event.data) || saved.published_at !== event.published_at)) throw Error(`Conflicting official inputs for ${key}`);
         discovered.set(key, saved || event);
+        verified.add(key);
       }
-      if (ready()) break;
+    }
+    await search('schedule', false);
+    if (!scheduleReady() && opt.expectation !== 'absent') await search('schedule', true);
+    if (opt.expectation !== 'absent' && !discovered.has(lawKey)) {
+      await search('law', false);
+      if (!discovered.has(lawKey)) await search('law', true);
     }
     if (report.rejected.some(item => !item.error.includes('after cutoff') && ![...discovered.values()].some(e => e.kind === item.kind && (e.kind === 'law' || e.year === year)))) throw Error('Unresolved candidate source verification error; see stage report');
     if (!ready()) throw Error(`Discovery result did not satisfy ${opt.expectation} expectation for ${year}; see stage report`);
@@ -149,6 +160,7 @@ if (mode === 'build') {
       console.log(`${year} remains unpublished at ${cutoff}`);
     } else {
       const events = await archive([...discovered.values()]);
+      if (opt.expectation === 'revision' && state(events).get(year)?.fingerprint === previous) throw Error('Revision did not change the target year');
       await render(events);
       await save(ledgerPath, events);
     }

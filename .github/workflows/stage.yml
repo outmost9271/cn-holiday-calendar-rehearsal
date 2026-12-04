@@ -1,4 +1,5 @@
 name: One historical stage
+run-name: Historical stage ${{ inputs.label }}
 on:
   workflow_call:
     inputs:

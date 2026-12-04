@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "year": 2025,
+  "region": "CN",
+  "scope": "all_citizens",
+  "timezone": "Asia/Shanghai",
+  "default_rest_weekdays": [
+    6,
+    7
+  ],
+  "holidays": [
+    {
+      "id": "dragon_boat_festival",
+      "name": "Dragon Boat Festival",
+      "statutory_dates": [
+        "2025-05-31"
+      ],
+      "rest_ranges": [
+        [
+          "2025-05-31",
+          "2025-06-02"
+        ]
+      ],
+      "work_dates": []
+    },
+    {
+      "id": "labour_day",
+      "name": "Labour Day",
+      "statutory_dates": [
+        "2025-05-01",
+        "2025-05-02"
+      ],
+      "rest_ranges": [
+        [
+          "2025-05-01",
+          "2025-05-05"
+        ]
+      ],
+      "work_dates": [
+        "2025-04-27"
+      ]
+    },
+    {
+      "id": "mid_autumn_festival",
+      "name": "Mid-Autumn Festival",
+      "statutory_dates": [
+        "2025-10-06"
+      ],
+      "rest_ranges": [
+        [
+          "2025-10-01",
+          "2025-10-08"
+        ]
+      ],
+      "work_dates": [
+        "2025-09-28",
+        "2025-10-11"
+      ]
+    },
+    {
+      "id": "national_day",
+      "name": "National Day",
+      "statutory_dates": [
+        "2025-10-01",
+        "2025-10-02",
+        "2025-10-03"
+      ],
+      "rest_ranges": [
+        [
+          "2025-10-01",
+          "2025-10-08"
+        ]
+      ],
+      "work_dates": [
+        "2025-09-28",
+        "2025-10-11"
+      ]
+    },
+    {
+      "id": "new_year",
+      "name": "New Year's Day",
+      "statutory_dates": [
+        "2025-01-01"
+      ],
+      "rest_ranges": [
+        [
+          "2025-01-01",
+          "2025-01-01"
+        ]
+      ],
+      "work_dates": []
+    },
+    {
+      "id": "qingming",
+      "name": "Qingming Festival",
+      "statutory_dates": [
+        "2025-04-04"
+      ],
+      "rest_ranges": [
+        [
+          "2025-04-04",
+          "2025-04-06"
+        ]
+      ],
+      "work_dates": []
+    },
+    {
+      "id": "spring_festival",
+      "name": "Spring Festival",
+      "statutory_dates": [
+        "2025-01-28",
+        "2025-01-29",
+        "2025-01-30",
+        "2025-01-31"
+      ],
+      "rest_ranges": [
+        [
+          "2025-01-28",
+          "2025-02-04"
+        ]
+      ],
+      "work_dates": [
+        "2025-01-26",
+        "2025-02-08"
+      ]
+    }
+  ],
+  "revision": 1,
+  "updated_at": "2024-11-12T00:00:00+08:00"
+}

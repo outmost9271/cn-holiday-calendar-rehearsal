@@ -76,5 +76,15 @@
       "59ac261333c0e38c988db05466124b61116251207ae8c9c4ad68313f86d7f51f",
       "17e6eb6f6edb85a67ee25b524f46b8697fa64edc27a1879c1a71cf2342411ed3"
     ]
+  },
+  {
+    "year": 2025,
+    "revision": 1,
+    "effective_observation_date": "2024-11-12",
+    "changed_dates": [],
+    "source_ids": [
+      "678e726d17b74892d07a779080f756ad8442109c0b7fab88a049cd903816b59c",
+      "d36b97cd1cdd8e40c7a96880ddff12c3f890d9a94ab79c8509a06392a3f07263"
+    ]
   }
 ]

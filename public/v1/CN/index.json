@@ -51,6 +51,16 @@
         "2024.days.json": "8a83cc9d6edab34d89851f6f8b410943ee73f8179f876a4ded9e130beac77aa9",
         "2024.sources.json": "774c1d82cb0be814d698d74c370d0caf8a681fd7982f758b76bbd432511ec08c"
       }
+    },
+    {
+      "year": 2025,
+      "revision": 1,
+      "updated_at": "2024-11-12T00:00:00+08:00",
+      "files": {
+        "2025.json": "dde0e610ef455d784c6c504742cb9c683b638e3c91707beed4bdd853554e4fed",
+        "2025.days.json": "93926d9c3e8277b9f25abd5daae84a93e50d7df4e19e50b8e385b05651a1c150",
+        "2025.sources.json": "a33762e576896b406f16c492302f5ed0230c583db1c3b1cf2435ce22f8a5bc48"
+      }
     }
   ]
 }

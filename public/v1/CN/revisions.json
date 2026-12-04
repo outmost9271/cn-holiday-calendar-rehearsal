@@ -33,5 +33,15 @@
       "59ac261333c0e38c988db05466124b61116251207ae8c9c4ad68313f86d7f51f",
       "00fa321f08d67bf5f3677b73a58855f06556b0457dacf26f8bb8964abde2f759"
     ]
+  },
+  {
+    "year": 2022,
+    "revision": 1,
+    "effective_observation_date": "2021-10-25",
+    "changed_dates": [],
+    "source_ids": [
+      "59ac261333c0e38c988db05466124b61116251207ae8c9c4ad68313f86d7f51f",
+      "87ab94d39412ed3ac50339b993862417b048b356ffb20019df3a96a056d4ca24"
+    ]
   }
 ]

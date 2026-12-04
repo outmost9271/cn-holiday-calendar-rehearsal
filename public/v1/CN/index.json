@@ -21,6 +21,16 @@
         "2021.days.json": "65d83428e99ea551d16c4b0963b466c5311c8cf4471102642f5dc38230e2dbec",
         "2021.sources.json": "66bc5d1a979f858460964a5751360583f71dc4f8d15a4a29b960071518dd81b5"
       }
+    },
+    {
+      "year": 2022,
+      "revision": 1,
+      "updated_at": "2021-10-25T00:00:00+08:00",
+      "files": {
+        "2022.json": "f338dfaa8633f55fc95718c8d960f7d6c426e366c56f3839b09bcdae0ef11b73",
+        "2022.days.json": "f6e368bae47e5c85b6005a3eb95c0a7c666e98d29251ad7174cb38b1d0bb6207",
+        "2022.sources.json": "448912b854371ee05f237a97a5e5f0540a3befc42d3cb2ccb29a2a018abae6bc"
+      }
     }
   ]
 }

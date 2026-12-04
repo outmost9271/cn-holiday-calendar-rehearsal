@@ -68,6 +68,8 @@ jobs:
           if-no-files-found: error
   commit:
     if: inputs.expectation != 'absent'
+    outputs:
+      index_hash: ${{ steps.rebuild.outputs.index_hash }}
     needs: generate
     runs-on: ubuntu-latest
     permissions:
@@ -84,6 +86,7 @@ jobs:
         with:
           node-version: '22'
       - name: Rebuild without API credentials, then commit
+        id: rebuild
         env:
           BASE: ${{ needs.generate.outputs.revision }}
           YEAR: ${{ inputs.year }}
@@ -99,6 +102,7 @@ jobs:
           npm ci --ignore-scripts
           node src/cli.mjs build --year "$YEAR" --as-of "$CUTOFF"
           diff -qr public "$CANDIDATE/public"
+          echo "index_hash=$(sha256sum public/v1/CN/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           git add data/events.json data/evidence public
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Replay stage $LABEL up to $CUTOFF"
@@ -121,22 +125,35 @@ jobs:
           artifact_name: pages-${{ inputs.label }}
   check:
     if: '!cancelled() && needs.generate.result == ''success'' && (inputs.expectation == ''absent'' || needs.deploy.result == ''success'')'
-    needs: [generate, deploy]
+    needs: [generate, commit, deploy]
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
-      - name: Verify the publicly served Pages file
+      - name: Verify the publicly served Pages file and wait out propagation
         env:
           YEAR: ${{ inputs.year }}
+          LABEL: ${{ inputs.label }}
           EXPECTATION: ${{ inputs.expectation }}
+          INDEX_HASH: ${{ needs.commit.outputs.index_hash }}
           BASE: https://outmost9271.github.io/cn-holiday-calendar-rehearsal
         run: |
-          curl --fail --silent --show-error --retry 3 "$BASE/v1/CN/index.json" > index.json
-          if [[ "$EXPECTATION" == absent ]]; then
-            jq -e --argjson y "$YEAR" 'all(.years[]; .year != $y)' index.json
-            test "$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/$YEAR.json")" = 404
-          else
-            expected=$(jq -er --argjson y "$YEAR" '.years[] | select(.year == $y) | .files[(($y|tostring)+".json")]' index.json)
-            curl --fail --silent --show-error --retry 3 "$BASE/$YEAR.json" > result.json
-            test "$(sha256sum result.json | cut -d' ' -f1)" = "$expected"
-            if [[ "$EXPECTATION" == revision ]]; then jq -e '.revision > 1' result.json; fi
-          fi
+          verify() {
+            local suffix="?rehearsal=$GITHUB_RUN_ID-$LABEL-$1" expected
+            curl -fsS --max-time 12 -H 'Cache-Control: no-cache' "$BASE/v1/CN/index.json$suffix" > index.json || return 1
+            if [[ "$EXPECTATION" == absent ]]; then
+              jq -e --argjson y "$YEAR" 'all(.years[]; .year != $y)' index.json >/dev/null || return 1
+              test "$(curl -sS --max-time 12 -o /dev/null -w '%{http_code}' "$BASE/$YEAR.json$suffix")" = 404
+            else
+              test "$(sha256sum index.json | cut -d' ' -f1)" = "$INDEX_HASH" || return 1
+              expected=$(jq -er --argjson y "$YEAR" '.years[] | select(.year == $y) | .files[(($y|tostring)+".json")]' index.json) || return 1
+              curl -fsS --max-time 12 -H 'Cache-Control: no-cache' "$BASE/$YEAR.json$suffix" > result.json || return 1
+              test "$(sha256sum result.json | cut -d' ' -f1)" = "$expected" || return 1
+              if [[ "$EXPECTATION" == revision ]]; then jq -e '.revision > 1' result.json || return 1; fi
+            fi
+          }
+          for attempt in {1..22}; do
+            if verify "$attempt"; then echo "Verified public stage $LABEL"; exit 0; fi
+            echo "Pages is not serving expected stage $LABEL yet (attempt $attempt)"
+            sleep 12
+          done
+          exit 1

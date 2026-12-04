@@ -1,6 +1,12 @@
 name: Continue unattended historical replay
 on:
   workflow_dispatch:
+    inputs:
+      resume_year:
+        description: 'Start at this stage after earlier years have already been published'
+        type: choice
+        options: [ '2020', '2024', '2025', '2026', '2027' ]
+        default: '2020'
   workflow_run:
     workflows: [One historical stage]
     types: [completed]
@@ -11,7 +17,7 @@ permissions:
   id-token: write
 jobs:
   revision_2020:
-    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.display_title == 'Historical stage initial-2020' && github.event.workflow_run.head_repository.full_name == github.repository)
+    if: (github.event_name == 'workflow_dispatch' && inputs.resume_year == '2020') || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.display_title == 'Historical stage initial-2020' && github.event.workflow_run.head_repository.full_name == github.repository)
     uses: ./.github/workflows/stage.yml
     with: {label: revision-2020, year: '2020', cutoff: '2020-02-15', expectation: revision}
     secrets: inherit
@@ -32,21 +38,25 @@ jobs:
     secrets: inherit
   year_2024:
     needs: year_2023
+    if: ${{ !cancelled() && (needs.year_2023.result == 'success' || inputs.resume_year == '2024') }}
     uses: ./.github/workflows/stage.yml
     with: {label: initial-2024, year: '2024', cutoff: '2023-12-31', expectation: present}
     secrets: inherit
   year_2025:
     needs: year_2024
+    if: ${{ !cancelled() && (needs.year_2024.result == 'success' || inputs.resume_year == '2025') }}
     uses: ./.github/workflows/stage.yml
     with: {label: initial-2025, year: '2025', cutoff: '2024-12-31', expectation: present}
     secrets: inherit
   year_2026:
     needs: year_2025
+    if: ${{ !cancelled() && (needs.year_2025.result == 'success' || inputs.resume_year == '2026') }}
     uses: ./.github/workflows/stage.yml
     with: {label: initial-2026, year: '2026', cutoff: '2025-12-31', expectation: present}
     secrets: inherit
   before_2027:
     needs: year_2026
+    if: ${{ !cancelled() && (needs.year_2026.result == 'success' || inputs.resume_year == '2027') }}
     uses: ./.github/workflows/stage.yml
     with: {label: before-2027, year: '2027', cutoff: '2026-11-04', expectation: absent}
     secrets: inherit

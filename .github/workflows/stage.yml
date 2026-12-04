@@ -9,6 +9,9 @@ on:
       expectation: {type: string, required: true}
     secrets:
       DEEPSEEK_API_KEY: {required: true}
+    outputs:
+      verified:
+        value: ${{ jobs.check.outputs.verified }}
   workflow_dispatch:
     inputs:
       label: {type: string, required: true}
@@ -128,8 +131,11 @@ jobs:
     needs: [generate, commit, deploy]
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      verified: ${{ steps.check_public.outputs.verified }}
     steps:
       - name: Verify the publicly served Pages file and wait out propagation
+        id: check_public
         env:
           YEAR: ${{ inputs.year }}
           LABEL: ${{ inputs.label }}
@@ -152,7 +158,11 @@ jobs:
             fi
           }
           for attempt in {1..22}; do
-            if verify "$attempt"; then echo "Verified public stage $LABEL"; exit 0; fi
+            if verify "$attempt"; then
+              echo "Verified public stage $LABEL"
+              echo 'verified=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
             echo "Pages is not serving expected stage $LABEL yet (attempt $attempt)"
             sleep 12
           done

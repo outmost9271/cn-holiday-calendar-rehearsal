@@ -62,6 +62,7 @@ jobs:
     secrets: inherit
   year_2027:
     needs: before_2027
+    if: ${{ !cancelled() && needs.before_2027.outputs.verified == 'true' }}
     uses: ./.github/workflows/stage.yml
     with: {label: initial-2027, year: '2027', cutoff: '2026-12-05', expectation: present}
     secrets: inherit

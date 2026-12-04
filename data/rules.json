@@ -1,0 +1,15 @@
+{
+  "holidays": {
+    "元旦": ["new_year", "New Year's Day", "solar", 1, 1, [0]],
+    "春节": ["spring_festival", "Spring Festival", "lunar", 1, 1, [0, 1, 2]],
+    "清明节": ["qingming", "Qingming Festival", "qingming", 0, 0, [0]],
+    "劳动节": ["labour_day", "Labour Day", "solar", 5, 1, [0]],
+    "端午节": ["dragon_boat_festival", "Dragon Boat Festival", "lunar", 5, 5, [0]],
+    "中秋节": ["mid_autumn_festival", "Mid-Autumn Festival", "lunar", 8, 15, [0]],
+    "国庆节": ["national_day", "National Day", "solar", 10, 1, [0, 1, 2]]
+  },
+  "versions": [
+    {"effective": "2014-01-01", "changes": {}, "documents": ["2014-01-01", "春节,放假3天(农历正月初一、初二、初三)", "劳动节,放假1天(5月1日)"]},
+    {"effective": "2025-01-01", "changes": {"春节": [-1, 0, 1, 2], "劳动节": [0, 1]}, "documents": ["2025年1月1日起施行", "春节,放假4天(农历除夕、正月初一至初三)", "劳动节,放假2天(5月1日、2日)"]}
+  ]
+}

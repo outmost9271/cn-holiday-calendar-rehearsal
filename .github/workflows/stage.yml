@@ -1,0 +1,141 @@
+name: One historical stage
+on:
+  workflow_call:
+    inputs:
+      label: {type: string, required: true}
+      year: {type: string, required: true}
+      cutoff: {type: string, required: true}
+      expectation: {type: string, required: true}
+    secrets:
+      DEEPSEEK_API_KEY: {required: true}
+  workflow_dispatch:
+    inputs:
+      label: {type: string, required: true}
+      year: {type: string, required: true}
+      cutoff: {type: string, required: true}
+      expectation:
+        type: choice
+        options: [present, revision, absent]
+        required: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: rehearsal-stage
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 11
+    outputs:
+      revision: ${{ steps.base.outputs.revision }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          persist-credentials: false
+      - id: base
+        run: echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Search and validate official sources
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          YEAR: ${{ inputs.year }}
+          CUTOFF: ${{ inputs.cutoff }}
+          EXPECTATION: ${{ inputs.expectation }}
+        run: node src/cli.mjs stage --year "$YEAR" --as-of "$CUTOFF" --expectation "$EXPECTATION"
+      - name: Archive DeepSeek tool traces
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: trace-${{ inputs.label }}
+          path: stage-report.json
+          if-no-files-found: ignore
+      - name: Archive checked publication candidate
+        if: inputs.expectation != 'absent'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: candidate-${{ inputs.label }}
+          path: |
+            public/
+            data/events.json
+            data/evidence/
+          if-no-files-found: error
+  commit:
+    if: inputs.expectation != 'absent'
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: candidate-${{ inputs.label }}
+          path: ${{ runner.temp }}/candidate
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Rebuild without API credentials, then commit
+        env:
+          BASE: ${{ needs.generate.outputs.revision }}
+          YEAR: ${{ inputs.year }}
+          CUTOFF: ${{ inputs.cutoff }}
+          LABEL: ${{ inputs.label }}
+          CANDIDATE: ${{ runner.temp }}/candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "$BASE"
+          test -z "$(find "$CANDIDATE" ! -type f ! -type d -print -quit)"
+          mkdir -p data/evidence
+          cp "$CANDIDATE/data/events.json" data/events.json
+          cp "$CANDIDATE"/data/evidence/*.txt data/evidence/
+          npm ci --ignore-scripts
+          node src/cli.mjs build --year "$YEAR" --as-of "$CUTOFF"
+          diff -qr public "$CANDIDATE/public"
+          git add data/events.json data/evidence public
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Replay stage $LABEL up to $CUTOFF"
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          name: pages-${{ inputs.label }}
+          path: public
+  deploy:
+    needs: commit
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+        id: publish
+        with:
+          artifact_name: pages-${{ inputs.label }}
+  check:
+    if: '!cancelled() && needs.generate.result == ''success'' && (inputs.expectation == ''absent'' || needs.deploy.result == ''success'')'
+    needs: [generate, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the publicly served Pages file
+        env:
+          YEAR: ${{ inputs.year }}
+          EXPECTATION: ${{ inputs.expectation }}
+          BASE: https://outmost9271.github.io/cn-holiday-calendar-rehearsal
+        run: |
+          curl --fail --silent --show-error --retry 3 "$BASE/v1/CN/index.json" > index.json
+          if [[ "$EXPECTATION" == absent ]]; then
+            jq -e --argjson y "$YEAR" 'all(.years[]; .year != $y)' index.json
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/$YEAR.json")" = 404
+          else
+            expected=$(jq -er --argjson y "$YEAR" '.years[] | select(.year == $y) | .files[(($y|tostring)+".json")]' index.json)
+            curl --fail --silent --show-error --retry 3 "$BASE/$YEAR.json" > result.json
+            test "$(sha256sum result.json | cut -d' ' -f1)" = "$expected"
+            if [[ "$EXPECTATION" == revision ]]; then jq -e '.revision > 1' result.json; fi
+          fi

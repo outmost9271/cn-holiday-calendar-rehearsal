@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "China national holiday calendar, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "year", "region", "scope", "timezone", "revision", "updated_at", "default_rest_weekdays", "holidays"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "year": {"type": "integer", "minimum": 2020, "maximum": 9999},
+    "region": {"const": "CN"},
+    "scope": {"const": "all_citizens"},
+    "timezone": {"const": "Asia/Shanghai"},
+    "revision": {"type": "integer", "minimum": 1},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "default_rest_weekdays": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1, "maximum": 7}},
+    "holidays": {"type": "array", "items": {"$ref": "#/$defs/holiday"}}
+  },
+  "$defs": {
+    "date": {"type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "holiday": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "statutory_dates", "rest_ranges", "work_dates"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "name": {"type": "string", "minLength": 1},
+        "statutory_dates": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/date"}},
+        "work_dates": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/date"}},
+        "rest_ranges": {"type": "array", "uniqueItems": true, "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/date"}}}
+      }
+    }
+  }
+}

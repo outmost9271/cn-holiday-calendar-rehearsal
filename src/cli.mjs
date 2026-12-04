@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { download, evidenceText, sha } from './sources.mjs';
 import { expand, iso, json, parseAnnual, parseExtension, ruleFor, state, validDate, verifyLaw } from './calendar.mjs';
-import { investigate } from './deepseek.mjs';
+import { investigate, searchOfficial } from './deepseek.mjs';
 
 const reportPath = 'stage-report.json';
 const ledgerPath = 'data/events.json';
@@ -128,8 +128,10 @@ if (mode === 'build') {
   };
   const ready = () => scheduleReady() && (opt.expectation === 'absent' || discovered.has(lawKey));
   try {
-    async function search(scope, retry) {
-      const {documents, trace} = await investigate(year, cutoff, {scope, retry, effectiveYear});
+    async function search(scope, engine) {
+      const {documents, trace} = engine === 'direct'
+        ? await searchOfficial(year, cutoff, {scope, effectiveYear, revision: opt.expectation === 'revision'})
+        : await investigate(year, cutoff, {scope, retry: engine === 'retry', effectiveYear});
       report.traces.push(trace);
       const verified = new Set();
       for (const row of documents) {
@@ -148,11 +150,13 @@ if (mode === 'build') {
         verified.add(key);
       }
     }
-    await search('schedule', false);
-    if (!scheduleReady() && opt.expectation !== 'absent') await search('schedule', true);
+    await search('schedule', 'model');
+    if (!scheduleReady() || opt.expectation === 'absent') await search('schedule', 'direct');
+    if (!scheduleReady() && opt.expectation !== 'absent') await search('schedule', 'retry');
     if (opt.expectation !== 'absent' && !discovered.has(lawKey)) {
-      await search('law', false);
-      if (!discovered.has(lawKey)) await search('law', true);
+      await search('law', 'model');
+      if (!discovered.has(lawKey)) await search('law', 'direct');
+      if (!discovered.has(lawKey)) await search('law', 'retry');
     }
     if (report.rejected.some(item => !item.error.includes('after cutoff') && ![...discovered.values()].some(e => e.kind === item.kind && (e.kind === 'law' || e.year === year)))) throw Error('Unresolved candidate source verification error; see stage report');
     if (!ready()) throw Error(`Discovery result did not satisfy ${opt.expectation} expectation for ${year}; see stage report`);

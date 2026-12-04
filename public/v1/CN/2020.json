@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "year": 2020,
+  "region": "CN",
+  "scope": "all_citizens",
+  "timezone": "Asia/Shanghai",
+  "default_rest_weekdays": [
+    6,
+    7
+  ],
+  "holidays": [
+    {
+      "id": "dragon_boat_festival",
+      "name": "Dragon Boat Festival",
+      "statutory_dates": [
+        "2020-06-25"
+      ],
+      "rest_ranges": [
+        [
+          "2020-06-25",
+          "2020-06-27"
+        ]
+      ],
+      "work_dates": [
+        "2020-06-28"
+      ]
+    },
+    {
+      "id": "labour_day",
+      "name": "Labour Day",
+      "statutory_dates": [
+        "2020-05-01"
+      ],
+      "rest_ranges": [
+        [
+          "2020-05-01",
+          "2020-05-05"
+        ]
+      ],
+      "work_dates": [
+        "2020-04-26",
+        "2020-05-09"
+      ]
+    },
+    {
+      "id": "mid_autumn_festival",
+      "name": "Mid-Autumn Festival",
+      "statutory_dates": [
+        "2020-10-01"
+      ],
+      "rest_ranges": [
+        [
+          "2020-10-01",
+          "2020-10-08"
+        ]
+      ],
+      "work_dates": [
+        "2020-09-27",
+        "2020-10-10"
+      ]
+    },
+    {
+      "id": "national_day",
+      "name": "National Day",
+      "statutory_dates": [
+        "2020-10-01",
+        "2020-10-02",
+        "2020-10-03"
+      ],
+      "rest_ranges": [
+        [
+          "2020-10-01",
+          "2020-10-08"
+        ]
+      ],
+      "work_dates": [
+        "2020-09-27",
+        "2020-10-10"
+      ]
+    },
+    {
+      "id": "new_year",
+      "name": "New Year's Day",
+      "statutory_dates": [
+        "2020-01-01"
+      ],
+      "rest_ranges": [
+        [
+          "2020-01-01",
+          "2020-01-01"
+        ]
+      ],
+      "work_dates": []
+    },
+    {
+      "id": "qingming",
+      "name": "Qingming Festival",
+      "statutory_dates": [
+        "2020-04-04"
+      ],
+      "rest_ranges": [
+        [
+          "2020-04-04",
+          "2020-04-06"
+        ]
+      ],
+      "work_dates": []
+    },
+    {
+      "id": "spring_festival",
+      "name": "Spring Festival",
+      "statutory_dates": [
+        "2020-01-25",
+        "2020-01-26",
+        "2020-01-27"
+      ],
+      "rest_ranges": [
+        [
+          "2020-01-24",
+          "2020-01-30"
+        ]
+      ],
+      "work_dates": [
+        "2020-01-19",
+        "2020-02-01"
+      ]
+    }
+  ],
+  "revision": 1,
+  "updated_at": "2019-11-21T00:00:00+08:00"
+}

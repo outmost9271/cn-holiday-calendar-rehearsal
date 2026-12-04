@@ -1,0 +1,136 @@
+[
+  {
+    "id": "59ac261333c0e38c988db05466124b61116251207ae8c9c4ad68313f86d7f51f",
+    "kind": "law",
+    "year": 2014,
+    "published_at": "2013-12-11",
+    "sources": [
+      {
+        "role": "primary",
+        "url": "https://www.gov.cn/zhuanti/2013-12/11/content_2610576.htm",
+        "evidence_sha256": "3dafd1ed5c3ffa8177460eeea7a1971d022d3778394bb419774792f278871fe1",
+        "response_sha256": "134b0f2c45bc479000c204642581657fe2d43b9ff2214412572f80ff428c51d3"
+      },
+      {
+        "role": "corroboration",
+        "url": "https://www.gov.cn/gongbao/content/2014/content_2561284.htm",
+        "evidence_sha256": "e49653e3dffc77a480667da028ab376ec7810fb42bb3cee74f90c8c9956d1013",
+        "response_sha256": "a9795d77e3894e65f4990f14f68471f426cecb88ba7a2206183cf3518e536574"
+      }
+    ],
+    "data": null
+  },
+  {
+    "id": "2a52903b002b69e5ec34124b09e95a568c134a4808fc192ca47d9420515578e5",
+    "kind": "annual",
+    "year": 2020,
+    "published_at": "2019-11-21",
+    "sources": [
+      {
+        "role": "primary",
+        "url": "https://www.gov.cn/zhengce/content/2019-11/21/content_5454164.htm",
+        "evidence_sha256": "f636d456f5e484cb6845ef7271836f30b6e844acff8d09cbed00807511ae4322",
+        "response_sha256": "3e8baae2871bd151327081dc8c8c5be23161f7e5ec6632960e41ab1623538d9a"
+      },
+      {
+        "role": "corroboration",
+        "url": "https://www.gov.cn/gongbao/content/2019/content_5459138.htm",
+        "evidence_sha256": "e30fa07137fb66237b905637951469a16b3c7a6754fbc1865c1188261a3e831c",
+        "response_sha256": "6c94e4024fb123960c13e844c70a9b94f5eab2d73985257e9721c77499932634"
+      }
+    ],
+    "data": [
+      {
+        "id": "dragon_boat_festival",
+        "name": "Dragon Boat Festival",
+        "rest_ranges": [
+          [
+            "2020-06-25",
+            "2020-06-27"
+          ]
+        ],
+        "work_dates": [
+          "2020-06-28"
+        ]
+      },
+      {
+        "id": "labour_day",
+        "name": "Labour Day",
+        "rest_ranges": [
+          [
+            "2020-05-01",
+            "2020-05-05"
+          ]
+        ],
+        "work_dates": [
+          "2020-04-26",
+          "2020-05-09"
+        ]
+      },
+      {
+        "id": "mid_autumn_festival",
+        "name": "Mid-Autumn Festival",
+        "rest_ranges": [
+          [
+            "2020-10-01",
+            "2020-10-08"
+          ]
+        ],
+        "work_dates": [
+          "2020-09-27",
+          "2020-10-10"
+        ]
+      },
+      {
+        "id": "national_day",
+        "name": "National Day",
+        "rest_ranges": [
+          [
+            "2020-10-01",
+            "2020-10-08"
+          ]
+        ],
+        "work_dates": [
+          "2020-09-27",
+          "2020-10-10"
+        ]
+      },
+      {
+        "id": "new_year",
+        "name": "New Year's Day",
+        "rest_ranges": [
+          [
+            "2020-01-01",
+            "2020-01-01"
+          ]
+        ],
+        "work_dates": []
+      },
+      {
+        "id": "qingming",
+        "name": "Qingming Festival",
+        "rest_ranges": [
+          [
+            "2020-04-04",
+            "2020-04-06"
+          ]
+        ],
+        "work_dates": []
+      },
+      {
+        "id": "spring_festival",
+        "name": "Spring Festival",
+        "rest_ranges": [
+          [
+            "2020-01-24",
+            "2020-01-30"
+          ]
+        ],
+        "work_dates": [
+          "2020-01-19",
+          "2020-02-01"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "year": 2027,
+  "region": "CN",
+  "scope": "all_citizens",
+  "timezone": "Asia/Shanghai",
+  "default_rest_weekdays": [
+    6,
+    7
+  ],
+  "holidays": [
+    {
+      "id": "dragon_boat_festival",
+      "name": "Dragon Boat Festival",
+      "statutory_dates": [
+        "2027-06-09"
+      ],
+      "rest_ranges": [
+        [
+          "2027-06-09",
+          "2027-06-09"
+        ]
+      ],
+      "work_dates": []
+    },
+    {
+      "id": "labour_day",
+      "name": "Labour Day",
+      "statutory_dates": [
+        "2027-05-01",
+        "2027-05-02"
+      ],
+      "rest_ranges": [
+        [
+          "2027-05-01",
+          "2027-05-05"
+        ]
+      ],
+      "work_dates": [
+        "2027-05-08"
+      ]
+    },
+    {
+      "id": "mid_autumn_festival",
+      "name": "Mid-Autumn Festival",
+      "statutory_dates": [
+        "2027-09-15"
+      ],
+      "rest_ranges": [
+        [
+          "2027-09-15",
+          "2027-09-15"
+        ]
+      ],
+      "work_dates": []
+    },
+    {
+      "id": "national_day",
+      "name": "National Day",
+      "statutory_dates": [
+        "2027-10-01",
+        "2027-10-02",
+        "2027-10-03"
+      ],
+      "rest_ranges": [
+        [
+          "2027-10-01",
+          "2027-10-07"
+        ]
+      ],
+      "work_dates": [
+        "2027-09-26",
+        "2027-10-09"
+      ]
+    },
+    {
+      "id": "new_year",
+      "name": "New Year's Day",
+      "statutory_dates": [
+        "2027-01-01"
+      ],
+      "rest_ranges": [
+        [
+          "2027-01-01",
+          "2027-01-03"
+        ]
+      ],
+      "work_dates": []
+    },
+    {
+      "id": "qingming",
+      "name": "Qingming Festival",
+      "statutory_dates": [
+        "2027-04-05"
+      ],
+      "rest_ranges": [
+        [
+          "2027-04-03",
+          "2027-04-05"
+        ]
+      ],
+      "work_dates": []
+    },
+    {
+      "id": "spring_festival",
+      "name": "Spring Festival",
+      "statutory_dates": [
+        "2027-02-05",
+        "2027-02-06",
+        "2027-02-07",
+        "2027-02-08"
+      ],
+      "rest_ranges": [
+        [
+          "2027-02-05",
+          "2027-02-13"
+        ]
+      ],
+      "work_dates": [
+        "2027-01-31",
+        "2027-02-14"
+      ]
+    }
+  ],
+  "revision": 1,
+  "updated_at": "2026-11-05T00:00:00+08:00"
+}

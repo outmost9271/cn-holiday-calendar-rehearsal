@@ -71,6 +71,16 @@
         "2026.days.json": "f46254fbde5a22d595eddc48f726a8ab7152afe4c9878abc8e52d5051fb6abc9",
         "2026.sources.json": "4c8bec46cc51c4f37fac2673be3ae53c3023dc297d03f7d0596662575e4760e5"
       }
+    },
+    {
+      "year": 2027,
+      "revision": 1,
+      "updated_at": "2026-11-05T00:00:00+08:00",
+      "files": {
+        "2027.json": "4d091b2380ad2170db6e58c8e5aeda3032106bd5f872bd1c96c511222842b4f4",
+        "2027.days.json": "b44c305229acfb507b720fda0e354e2fd336611e7986169c60077a27056c8101",
+        "2027.sources.json": "83fe408a41c6d6690cf52e7be3201d93f5cb97ded08b4e63daff933a192430af"
+      }
     }
   ]
 }

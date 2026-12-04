@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "year": 2022,
-  "revision": 1,
+  "revision": 2,
   "sources": [
     {
       "id": "59ac261333c0e38c988db05466124b61116251207ae8c9c4ad68313f86d7f51f",
@@ -40,6 +40,26 @@
           "url": "https://www.gov.cn/gongbao/content/2021/content_5651728.htm",
           "evidence_sha256": "c751d71ee7cb4e042fcb6c65e9d2b56676432024b84d0495a2f5fc8e10e060df",
           "response_sha256": "66af22cb8a4fb80f9f1adb6525bdffdc64495549c7fc38479f2a030fd5482535"
+        }
+      ]
+    },
+    {
+      "id": "7ae8a0342165f05e853f6e37f166e01dd0d8a326351ca536ae424d6ef5b3bd17",
+      "kind": "annual",
+      "target_year": 2023,
+      "published_at": "2022-12-08",
+      "sources": [
+        {
+          "role": "primary",
+          "url": "https://www.gov.cn/zhengce/content/2022-12/08/content_5730844.htm",
+          "evidence_sha256": "0bf5cde14a8f30b37d1228b1558701d965665f1fef68edab3663d7464f19039c",
+          "response_sha256": "dab4dd161e7c805ff4742c4e5b03fb5632b965ba06b9c17b1e3191126628a5ce"
+        },
+        {
+          "role": "corroboration",
+          "url": "https://www.gov.cn/gongbao/content/2023/content_5736714.htm",
+          "evidence_sha256": "d6eb5a66818f6016b432f0af8f4afd0a1e19df455e86158ee60bd84ceaba3b97",
+          "response_sha256": "a062b8d5ff42dc5d37bc92189eaaaebeaf873fbd7e0470b95dd5bb84ee959318"
         }
       ]
     }
@@ -82,7 +102,8 @@
         "59ac261333c0e38c988db05466124b61116251207ae8c9c4ad68313f86d7f51f"
       ],
       "schedule": [
-        "87ab94d39412ed3ac50339b993862417b048b356ffb20019df3a96a056d4ca24"
+        "87ab94d39412ed3ac50339b993862417b048b356ffb20019df3a96a056d4ca24",
+        "7ae8a0342165f05e853f6e37f166e01dd0d8a326351ca536ae424d6ef5b3bd17"
       ]
     },
     "qingming": {

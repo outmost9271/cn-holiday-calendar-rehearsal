@@ -43,5 +43,28 @@
       "59ac261333c0e38c988db05466124b61116251207ae8c9c4ad68313f86d7f51f",
       "87ab94d39412ed3ac50339b993862417b048b356ffb20019df3a96a056d4ca24"
     ]
+  },
+  {
+    "year": 2022,
+    "revision": 2,
+    "effective_observation_date": "2022-12-08",
+    "changed_dates": [
+      "2022-12-31"
+    ],
+    "source_ids": [
+      "59ac261333c0e38c988db05466124b61116251207ae8c9c4ad68313f86d7f51f",
+      "87ab94d39412ed3ac50339b993862417b048b356ffb20019df3a96a056d4ca24",
+      "7ae8a0342165f05e853f6e37f166e01dd0d8a326351ca536ae424d6ef5b3bd17"
+    ]
+  },
+  {
+    "year": 2023,
+    "revision": 1,
+    "effective_observation_date": "2022-12-08",
+    "changed_dates": [],
+    "source_ids": [
+      "59ac261333c0e38c988db05466124b61116251207ae8c9c4ad68313f86d7f51f",
+      "7ae8a0342165f05e853f6e37f166e01dd0d8a326351ca536ae424d6ef5b3bd17"
+    ]
   }
 ]

@@ -24,12 +24,22 @@
     },
     {
       "year": 2022,
-      "revision": 1,
-      "updated_at": "2021-10-25T00:00:00+08:00",
+      "revision": 2,
+      "updated_at": "2022-12-08T00:00:00+08:00",
       "files": {
-        "2022.json": "f338dfaa8633f55fc95718c8d960f7d6c426e366c56f3839b09bcdae0ef11b73",
-        "2022.days.json": "f6e368bae47e5c85b6005a3eb95c0a7c666e98d29251ad7174cb38b1d0bb6207",
-        "2022.sources.json": "448912b854371ee05f237a97a5e5f0540a3befc42d3cb2ccb29a2a018abae6bc"
+        "2022.json": "0ff9b930de01c27c0b3967d83e7747a48335bdb4d974bd14624c1b4620078616",
+        "2022.days.json": "0a325e35c0b7dc7b495a2293f2f358888bacf9b7002c8e1a637c56f18a1bb8ae",
+        "2022.sources.json": "00abd8d8559accaf44b5b988f863f3eea37064bf7d6cb5e910f987b54ce33a70"
+      }
+    },
+    {
+      "year": 2023,
+      "revision": 1,
+      "updated_at": "2022-12-08T00:00:00+08:00",
+      "files": {
+        "2023.json": "6a174a9c0fbc1e4eafa141ef5bd4cfed1be5f1d4b4f2e0eed90e32e93858cdc6",
+        "2023.days.json": "314c7fd1dcbfba04e01f98194f6acb3e6b2892fbb1d429bb8d55db7c2e2804c0",
+        "2023.sources.json": "05b2ed134f71aa769dca634070bbe2a7fafc878a0dea7dd48ef8ef82b8606939"
       }
     }
   ]

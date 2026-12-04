@@ -376,5 +376,118 @@
         ]
       }
     ]
+  },
+  {
+    "id": "7ae8a0342165f05e853f6e37f166e01dd0d8a326351ca536ae424d6ef5b3bd17",
+    "kind": "annual",
+    "year": 2023,
+    "published_at": "2022-12-08",
+    "sources": [
+      {
+        "role": "primary",
+        "url": "https://www.gov.cn/zhengce/content/2022-12/08/content_5730844.htm",
+        "evidence_sha256": "0bf5cde14a8f30b37d1228b1558701d965665f1fef68edab3663d7464f19039c",
+        "response_sha256": "dab4dd161e7c805ff4742c4e5b03fb5632b965ba06b9c17b1e3191126628a5ce"
+      },
+      {
+        "role": "corroboration",
+        "url": "https://www.gov.cn/gongbao/content/2023/content_5736714.htm",
+        "evidence_sha256": "d6eb5a66818f6016b432f0af8f4afd0a1e19df455e86158ee60bd84ceaba3b97",
+        "response_sha256": "a062b8d5ff42dc5d37bc92189eaaaebeaf873fbd7e0470b95dd5bb84ee959318"
+      }
+    ],
+    "data": [
+      {
+        "id": "dragon_boat_festival",
+        "name": "Dragon Boat Festival",
+        "rest_ranges": [
+          [
+            "2023-06-22",
+            "2023-06-24"
+          ]
+        ],
+        "work_dates": [
+          "2023-06-25"
+        ]
+      },
+      {
+        "id": "labour_day",
+        "name": "Labour Day",
+        "rest_ranges": [
+          [
+            "2023-04-29",
+            "2023-05-03"
+          ]
+        ],
+        "work_dates": [
+          "2023-04-23",
+          "2023-05-06"
+        ]
+      },
+      {
+        "id": "mid_autumn_festival",
+        "name": "Mid-Autumn Festival",
+        "rest_ranges": [
+          [
+            "2023-09-29",
+            "2023-10-06"
+          ]
+        ],
+        "work_dates": [
+          "2023-10-07",
+          "2023-10-08"
+        ]
+      },
+      {
+        "id": "national_day",
+        "name": "National Day",
+        "rest_ranges": [
+          [
+            "2023-09-29",
+            "2023-10-06"
+          ]
+        ],
+        "work_dates": [
+          "2023-10-07",
+          "2023-10-08"
+        ]
+      },
+      {
+        "id": "new_year",
+        "name": "New Year's Day",
+        "rest_ranges": [
+          [
+            "2022-12-31",
+            "2023-01-02"
+          ]
+        ],
+        "work_dates": []
+      },
+      {
+        "id": "qingming",
+        "name": "Qingming Festival",
+        "rest_ranges": [
+          [
+            "2023-04-05",
+            "2023-04-05"
+          ]
+        ],
+        "work_dates": []
+      },
+      {
+        "id": "spring_festival",
+        "name": "Spring Festival",
+        "rest_ranges": [
+          [
+            "2023-01-21",
+            "2023-01-27"
+          ]
+        ],
+        "work_dates": [
+          "2023-01-28",
+          "2023-01-29"
+        ]
+      }
+    ]
   }
 ]

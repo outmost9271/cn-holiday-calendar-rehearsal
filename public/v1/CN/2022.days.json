@@ -2,7 +2,7 @@
   "schema_version": 1,
   "year": 2022,
   "region": "CN",
-  "revision": 1,
+  "revision": 2,
   "days": {
     "2022-01-01": {
       "is_workday": false,
@@ -3018,8 +3018,10 @@
       "is_workday": false,
       "is_default_rest_day": true,
       "is_statutory_holiday": false,
-      "reason": "default_rest_day",
-      "holiday_ids": [],
+      "reason": "holiday_schedule",
+      "holiday_ids": [
+        "new_year"
+      ],
       "statutory_holiday_ids": []
     }
   }

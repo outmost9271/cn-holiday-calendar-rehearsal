@@ -41,6 +41,16 @@
         "2023.days.json": "314c7fd1dcbfba04e01f98194f6acb3e6b2892fbb1d429bb8d55db7c2e2804c0",
         "2023.sources.json": "05b2ed134f71aa769dca634070bbe2a7fafc878a0dea7dd48ef8ef82b8606939"
       }
+    },
+    {
+      "year": 2024,
+      "revision": 1,
+      "updated_at": "2023-10-25T00:00:00+08:00",
+      "files": {
+        "2024.json": "be3c69f0192d26adba74e4fe640f7f0bb43f6756f95cc0ce3936d19067f34950",
+        "2024.days.json": "8a83cc9d6edab34d89851f6f8b410943ee73f8179f876a4ded9e130beac77aa9",
+        "2024.sources.json": "774c1d82cb0be814d698d74c370d0caf8a681fd7982f758b76bbd432511ec08c"
+      }
     }
   ]
 }

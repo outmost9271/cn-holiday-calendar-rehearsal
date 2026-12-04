@@ -2,7 +2,7 @@
   "schema_version": 1,
   "year": 2020,
   "region": "CN",
-  "revision": 1,
+  "revision": 2,
   "days": {
     "2020-01-01": {
       "is_workday": false,
@@ -271,18 +271,20 @@
       "statutory_holiday_ids": []
     },
     "2020-01-31": {
-      "is_workday": true,
+      "is_workday": false,
       "is_default_rest_day": false,
       "is_statutory_holiday": false,
-      "reason": "default_workday",
-      "holiday_ids": [],
+      "reason": "holiday_schedule",
+      "holiday_ids": [
+        "spring_festival"
+      ],
       "statutory_holiday_ids": []
     },
     "2020-02-01": {
-      "is_workday": true,
+      "is_workday": false,
       "is_default_rest_day": true,
       "is_statutory_holiday": false,
-      "reason": "adjusted_workday",
+      "reason": "holiday_schedule",
       "holiday_ids": [
         "spring_festival"
       ],
@@ -292,8 +294,10 @@
       "is_workday": false,
       "is_default_rest_day": true,
       "is_statutory_holiday": false,
-      "reason": "default_rest_day",
-      "holiday_ids": [],
+      "reason": "holiday_schedule",
+      "holiday_ids": [
+        "spring_festival"
+      ],
       "statutory_holiday_ids": []
     },
     "2020-02-03": {

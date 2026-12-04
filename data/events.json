@@ -132,5 +132,29 @@
         ]
       }
     ]
+  },
+  {
+    "id": "5f19d56d09f4f1fd4722d4efc651df10097164a9b2740a19ca856948272d386e",
+    "kind": "extension",
+    "year": 2020,
+    "published_at": "2020-01-27",
+    "sources": [
+      {
+        "role": "primary",
+        "url": "https://www.gov.cn/zhengce/content/2020-01/27/content_5472352.htm",
+        "evidence_sha256": "5b056a01fa63e503bb996f90313ced5d7a581596ab1a3d0804a706a7f0f7bb1d",
+        "response_sha256": "84c55a51a09b3825c2e61a18ebf6d51b50ef78e550f9dd7d831b47da4f784660"
+      },
+      {
+        "role": "corroboration",
+        "url": "https://www.gov.cn/gongbao/content/2020/content_5477297.htm",
+        "evidence_sha256": "de69d8152ac419fcffd16ee4510c02704d8c5fde8e37071da941729d82d42da9",
+        "response_sha256": "d42052d5d46733af76b1a7ad42a4b557a819720cfceed7b11ef5db9136ed1d7e"
+      }
+    ],
+    "data": {
+      "id": "spring_festival",
+      "end": "2020-02-02"
+    }
   }
 ]

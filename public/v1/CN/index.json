@@ -4,12 +4,12 @@
   "years": [
     {
       "year": 2020,
-      "revision": 1,
-      "updated_at": "2019-11-21T00:00:00+08:00",
+      "revision": 2,
+      "updated_at": "2020-01-27T00:00:00+08:00",
       "files": {
-        "2020.json": "7636b99f1e5ff8aa01895f3deded18e6b083220934b21e07743a445673d91760",
-        "2020.days.json": "5b253c235c70a1f13160100cb08f947ebb64fa9471a75a46f67039d97b7874ea",
-        "2020.sources.json": "7ad6eefd2275db8bfc83719c4783b522fe057f4f24d411ec1bf6d26462717305"
+        "2020.json": "6e63b4ce16c94eb7b6d2fa473dcac1883f77b6433cc0fb667dbb71d85f00e73e",
+        "2020.days.json": "705987f22e09e5343d751d3ce7e324e9f4ab9fe7f25bb2cab3ab4482b459dee1",
+        "2020.sources.json": "00311cce709a2c2ecf0c4f515d7e433b30feb75babf6f38ac8ab3814580cf634"
       }
     }
   ]
